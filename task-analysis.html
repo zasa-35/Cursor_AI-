@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タスク分析ダッシュボード</title>
+    <link rel="stylesheet" href="task-analysis.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 タスク分析ダッシュボード</h1>
+            <p class="subtitle">日報データからタスクを分析</p>
+        </header>
+
+        <div class="controls">
+            <button id="loadReports" class="btn btn-primary">日報を読み込む</button>
+            <button id="exportData" class="btn btn-secondary" disabled>データをエクスポート</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>日報を読み込んでいます...</p>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="dashboard" class="dashboard hidden">
+            <!-- サマリーセクション -->
+            <section class="summary-section">
+                <h2>📈 サマリー</h2>
+                <div class="summary-cards">
+                    <div class="card">
+                        <div class="card-title">総日報数</div>
+                        <div class="card-value" id="totalReports">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">総タスク数</div>
+                        <div class="card-value" id="totalTasks">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">ユニークタスク数</div>
+                        <div class="card-value" id="uniqueTasks">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">分析期間</div>
+                        <div class="card-value" id="dateRange">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- タスク頻度分析 -->
+            <section class="analysis-section">
+                <h2>🔝 タスク頻度ランキング</h2>
+                <div class="chart-container">
+                    <div id="taskFrequencyChart" class="chart"></div>
+                </div>
+            </section>
+
+            <!-- 日付ごとのタスク数 -->
+            <section class="analysis-section">
+                <h2>📅 日付ごとのタスク数</h2>
+                <div class="chart-container">
+                    <div id="dailyTasksChart" class="chart"></div>
+                </div>
+            </section>
+
+            <!-- カテゴリ別分析 -->
+            <section class="analysis-section">
+                <h2>🏷️ カテゴリ別タスク分析</h2>
+                <div class="chart-container">
+                    <div id="categoryChart" class="chart"></div>
+                </div>
+            </section>
+
+            <!-- タスク詳細リスト -->
+            <section class="analysis-section">
+                <h2>📋 タスク詳細</h2>
+                <div class="filter-controls">
+                    <input type="text" id="taskSearch" placeholder="タスクを検索..." class="search-input">
+                    <select id="sortBy" class="select-input">
+                        <option value="frequency">頻度順</option>
+                        <option value="name">名前順</option>
+                        <option value="recent">最近の出現順</option>
+                    </select>
+                </div>
+                <div id="taskList" class="task-list"></div>
+            </section>
+
+            <!-- 課題・改善点の分析 -->
+            <section class="analysis-section">
+                <h2>⚠️ 課題・改善点の分析</h2>
+                <div id="issuesList" class="issues-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="task-analysis.js"></script>
+</body>
+</html>
+
